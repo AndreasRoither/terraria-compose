@@ -1,0 +1,23 @@
+services:
+  terraria:
+    image: hexlo/terraria-server-docker:latest
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    ports:
+      - "${TERRARIA_PORT:-7777}:7777/tcp"
+      - "${TERRARIA_PORT:-7777}:7777/udp"
+    volumes:
+      - ../files/terraria/worlds:/root/.local/share/Terraria/Worlds
+    environment:
+      - world=/root/.local/share/Terraria/Worlds/${TERRARIA_WORLD_NAME:-MyWorld}.wld
+      - autocreate=${TERRARIA_WORLD_SIZE:-2}
+      - seed=${TERRARIA_SEED:-}
+      - difficulty=${TERRARIA_DIFFICULTY:-0}
+      - maxplayers=${TERRARIA_MAX_PLAYERS:-8}
+      - port=7777
+      - password=${TERRARIA_SERVER_PASSWORD:-}
+      - motd=${TERRARIA_MOTD:-Welcome!}
+      - secure=1
+      - language=${TERRARIA_LANGUAGE:-en-US}
+      - npcstream=${TERRARIA_NPCSTREAM:-60}
